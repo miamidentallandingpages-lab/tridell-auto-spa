@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TriDell Auto Spa | Luxury Detailing Miami</title>
+    <style>
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Typography & Colors --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .text-silver {
+            color: #cbd5e1;
+        }
+        .text-cyan {
+            color: #06b6d4;
+        }
+        .text-emerald {
+            color: #22c55e;
+        }
+        .text-muted {
+            color: #94a3b8;
+        }
+
+        /* --- Buttons --- */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #22c55e;
+            color: #020617;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+        }
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: #f1f5f9;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline:hover {
+            border-color: #06b6d4;
+            color: #06b6d4;
+            transform: translateY(-3px);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(34, 197, 94, 0.08);
+            padding: 16px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        .logo span {
+            color: #22c55e;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: #22c55e;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #22c55e;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            padding: 90px 0 110px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            background: radial-gradient(ellipse at top, rgba(34, 197, 94, 0.05) 0%, transparent 60%);
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            background: linear-gradient(to right, #f1f5f9, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn-primary {
+            font-size: 1.05rem;
+            padding: 16px 40px;
+        }
+        .hero-buttons .btn-outline {
+            font-size: 1.05rem;
+            padding: 16px 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: #06b6d4;
+            padding: 6px 20px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Services Section --- */
+        #services {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        #services h2 {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        #services .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #0b0f19;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 36px 28px;
+            transition: all 0.4s ease;
+            text-align: left;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #22c55e;
+            box-shadow: 0 12px 40px rgba(34, 197, 94, 0.06);
+        }
+
+        .service-card .emoji {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 18px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+        .service-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* --- Transformations Section --- */
+        #transformations {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        #transformations h2 {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        #transformations .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 50px;
+        }
+
+        .transform-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .transform-card {
+            background: #0b0f19;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .transform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #22c55e, #06b6d4);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .transform-card:hover::before {
+            opacity: 1;
+        }
+        .transform-card:hover {
+            border-color: rgba(34, 197, 94, 0.3);
+            transform: scale(1.02);
+        }
+
+        .transform-card .car-emojis {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .transform-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        .transform-card .service-tag {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* --- Packages Section --- */
+        #packages {
+            padding: 80px 0 100px;
+        }
+
+        #packages h2 {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        #packages .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 50px;
+        }
+
+        .pricing-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .pricing-card {
+            background: #0b0f19;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+        .pricing-card:hover {
+            border-color: #22c55e;
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(34, 197, 94, 0.08);
+        }
+
+        .pricing-card .badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+            color: #f1f5f9;
+        }
+
+        .pricing-card .price {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            line-height: 1.2;
+        }
+        .pricing-card .price span {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #94a3b8;
+        }
+
+        .pricing-card .description {
+            color: #94a3b8;
+            margin: 8px 0 28px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 36px;
+        }
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e2e8f0;
+        }
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        .pricing-features li::before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .pricing-card .btn-primary {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding: 40px 0 32px;
+            background: #020617;
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        footer .footer-copy {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        footer .terms {
+            font-size: 0.75rem;
+            color: #475569;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .services-grid, .transform-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 16px;
+                font-size: 0.85rem;
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255,255,255,0.05);
+            }
+            .nav-content .btn-primary {
+                font-size: 0.85rem;
+                padding: 8px 20px;
+            }
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            #hero {
+                padding: 60px 0 70px;
+            }
+            #hero h1 {
+                font-size: 2.2rem;
+            }
+            #hero p {
+                font-size: 1.05rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .services-grid, .transform-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            #services h2, #transformations h2, #packages h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-card {
+                padding: 36px 24px;
+            }
+            .pricing-card .price {
+                font-size: 3rem;
+            }
+
+            footer .footer-copy {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #hero h1 {
+                font-size: 1.8rem;
+            }
+            .pricing-card .price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                ⚡ <span>TRIDELL</span> AUTO SPA
+            </a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#transformations">Transformations</a>
+                <a href="#packages">Packages</a>
+            </div>
+            <a href="#packages" class="btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-badge">✦ Miami's Finest Mobile Detailing</div>
+            <h1>Your Exotic Deserves More Than a Car Wash.</h1>
+            <p>Miami's premier mobile detailing & paint correction. We restore factory perfection to your luxury investment with precision, passion, and zero compromises.</p>
+            <div class="hero-buttons">
+                <a href="#packages" class="btn-primary">Book a Detail</a>
+                <a href="#transformations" class="btn-outline">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services">
+        <div class="container">
+            <h2>Precision <span class="text-cyan">Craftsmanship</span>, Uncompromised <span class="text-emerald">Quality</span></h2>
+            <p class="subtitle">Every service is performed by certified specialists using only the finest luxury-grade products.</p>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <span class="emoji">🛡️</span>
+                    <h3>Ceramic Coating Protection</h3>
+                    <p>9H nano-ceramic shield that repels water, UV rays, and minor scratches. Permanent protection that keeps your paint showroom-fresh.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <span class="emoji">🎨</span>
+                    <h3>Exotic Paint Correction</h3>
+                    <p>Multi-stage machine polishing removes swirl marks, holograms, and oxidation. We reveal the deep, mirror-like clarity hidden beneath.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <span class="emoji">✨</span>
+                    <h3>Precision Interior Detail</h3>
+                    <p>Deep extraction of stains, leather hydration, and ultra-sonic cleaning of every crevice. Your cabin will smell and feel brand new.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Transformations Section -->
+    <section id="transformations">
+        <div class="container">
+            <h2>Recent <span class="text-emerald">Transformations</span></h2>
+            <p class="subtitle">Real vehicles, real results. Each restoration is a testament to our relentless pursuit of perfection.</p>
+
+            <div class="transform-grid">
+                <!-- Car 1 -->
+                <div class="transform-card">
+                    <span class="car-emojis">🏎️</span>
+                    <h3>Porsche 911 GT3</h3>
+                    <div class="service-tag">Full Ceramic Coating</div>
+                    <p class="text-muted" style="margin-top: 10px; font-size: 0.9rem;">Deep gloss & hydrophobic perfection</p>
+                </div>
+                <!-- Car 2 -->
+                <div class="transform-card">
+                    <span class="car-emojis">🐎</span>
+                    <h3>Lamborghini Urus</h3>
+                    <div class="service-tag">Paint Correction</div>
+                    <p class="text-muted" style="margin-top: 10px; font-size: 0.9rem;">Removed dealer swirls, restored factory depth</p>
+                </div>
+                <!-- Car 3 -->
+                <div class="transform-card">
+                    <span class="car-emojis">🚙</span>
+                    <h3>Mercedes G-Wagon</h3>
+                    <div class="service-tag">Deep Restoration</div>
+                    <p class="text-muted" style="margin-top: 10px; font-size: 0.9rem;">Full interior & exterior resurrection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+        <div class="container">
+            <h2>Elevate Your <span class="text-cyan">Drive</span></h2>
+            <p class="subtitle">Choose a plan that fits your lifestyle. Every detail is tailored to your vehicle's unique needs.</p>
+
+            <div class="pricing-wrapper">
+                <div class="pricing-card">
+                    <div class="badge">Most Popular</div>
+                    <h3>Elite Protection Plan</h3>
+                    <div class="price">$149 <span>/ per session</span></div>
+                    <p class="description">The ultimate suite for maintaining your investment's value and brilliance.</p>
+
+                    <ul class="pricing-features">
+                        <li>Exterior hand wash & decontamination</li>
+                        <li>2-step machine paint correction</li>
+                        <li>Ceramic boost layer application</li>
+                        <li>Interior deep vacuum & leather condition</li>
+                        <li>Glass polish & hydrophobic treatment</li>
+                    </ul>
+
+                    <a href="#" class="btn-primary">Secure Your Spot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-copy">
+                <span>© 2026 TriDell Auto Spa. All rights reserved.</span>
+                <span class="text-muted">⚡ Where luxury meets perfection.</span>
+            </div>
+            <div class="terms">
+                <strong>Service Terms:</strong> All services are subject to vehicle condition inspection prior to booking. Pricing varies by vehicle size, condition, and specific service requirements. Mobile service availability limited to Miami-Dade and Broward counties. TriDell Auto Spa reserves the right to adjust quotes based on pre-existing damage.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
